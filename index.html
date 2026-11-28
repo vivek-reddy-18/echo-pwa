@@ -2475,12 +2475,8 @@ button:focus-visible, input:focus-visible {
 
 /* Replay Hero Aura Card with Daily Goal Activity Ring */
 .spHero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 14px;
-  padding: 20px;
+  margin-bottom: 16px;
+  padding: 20px 20px 16px;
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   background:
@@ -2489,6 +2485,141 @@ button:focus-visible, input:focus-visible {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
   box-shadow: 0 18px 44px var(--shadow), var(--glass-highlight);
+}
+
+.spHeroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.spHeroEyebrow {
+  display: block;
+  color: var(--quiet);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.spHeroStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-border-soft);
+}
+
+.spHeroStat strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.spHeroStat span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.spRankRow.isTop {
+  padding: 10px 10px;
+  margin: 0 -6px 4px;
+  border-radius: 20px;
+  background: linear-gradient(95deg, var(--sp-a1), var(--sp-a2) 72%, transparent);
+  border: 1px solid var(--glass-border-soft);
+}
+
+.spRankRow.isTop .spRankIdx {
+  color: var(--sp-bar1);
+  font-weight: 850;
+}
+
+.spShowAllBtn {
+  color: var(--sp-bar1);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill);
+}
+
+.spArtistsInline {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border-soft);
+}
+
+.spArtistsLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--quiet);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.spTodGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.spTodTile {
+  padding: 12px 13px;
+  border-radius: 20px;
+  background: var(--glass-pill);
+  border: 1px solid var(--glass-border-soft);
+}
+
+.spTodTile.peak {
+  background: linear-gradient(135deg, var(--sp-a1), var(--sp-a2));
+  border-color: var(--glass-border);
+}
+
+.spTodHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.spTodHead span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.spTodTile.peak .spTodHead span {
+  color: var(--text);
+}
+
+.spTodHead strong {
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.spTodBar {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: var(--surface-track);
+  overflow: hidden;
+}
+
+.spTodBar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--sp-bar1), var(--sp-bar2));
 }
 
 .spHeroText {
@@ -2606,7 +2737,7 @@ button:focus-visible, input:focus-visible {
 
 /* Glass Section Cards inside Stats Page */
 .spCard {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   padding: 18px;
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
@@ -3270,7 +3401,7 @@ const EQ_PRESETS={Flat:[0,0,0,0,0],'Deep Bass':[6,4,0,1,2],'Vocal':[-1,1,4,3,1],
 const SPEEDS=[0.75,1,1.25,1.5];
 const $=id=>document.getElementById(id),audio=$('audio'),PREFS='echo.preferences.v3',defaults={theme:'dark',sort:'added',shuffle:false,repeat:'off',session:null,eqPreset:'Flat',eqBands:[0,0,0,0,0],volume:1,lastVolume:1,speed:1,stats:{totalSeconds:0,buckets:{morning:0,afternoon:0,evening:0,night:0},days:[],dailyLog:{},dailyPlays:{},dailyBuckets:{},sleepCount:0},profile:{name:'',aura:'rose',goalMin:30,widgets:{rhythm:true,top:true,dna:true,sound:true,gems:true}}};
 let db,songs=[],playlists=[],filtered=[],queue=[],curIdx=-1,curSong=null,curUrl=null,libraryMode='all',currentPlaylistId=null,selecting=false,selected=new Set(),sheetState=null,toastTimer,token=0,resumeAt=0,markPlay=false,lastSaved=0,drawerFocus,sheetFocus,playerFocus,prefs=readPrefs(),shuffleOn=!!prefs.shuffle,repeatMode=['off','all','one'].includes(prefs.repeat)?prefs.repeat:'off';
-let actx=null,analyser=null,fadeGain=null,eqFilters=[],vizData=null,vizRaf=null,vizTimer=null,vizGrad=null,vizW=0,sleepEndAt=0,sleepMode='off',sleepInterval=null,savedVolume=prefs.lastVolume||1,fadeToken=0,fadeTimer=null,suppressMiniClick=false,playStartAt=0,statsRange='all',statsFocus=null,searchTimer=null;
+let actx=null,analyser=null,fadeGain=null,eqFilters=[],vizData=null,vizRaf=null,vizTimer=null,vizGrad=null,vizW=0,sleepEndAt=0,sleepMode='off',sleepInterval=null,savedVolume=prefs.lastVolume||1,fadeToken=0,fadeTimer=null,suppressMiniClick=false,playStartAt=0,statsRange='all',statsShowAll=false,statsFocus=null,searchTimer=null;
 
 function haptic(ms=10){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 function displayArtist(a){return a&&a!=='Unknown artist'?a:''}
@@ -3901,42 +4032,37 @@ function renderStatsPage(){
 
   const rangesHtml='<div class="spRanges"><button class="spRangeBtn '+(statsRange==='today'?'active':'')+'" type="button" data-sp-range="today">Today</button><button class="spRangeBtn '+(statsRange==='week'?'active':'')+'" type="button" data-sp-range="week">This Week</button><button class="spRangeBtn '+(statsRange==='all'?'active':'')+'" type="button" data-sp-range="all">All Time</button></div>';
 
-  const heroHtml='<section class="spHero"><div class="spHeroText"><span class="spPersona">'+vibe+'</span><div class="spBigTime">'+fmtListen(rangeSec)+'</div><p class="spHeroSub">'+rangeLabel+' · '+esc(prefs.eqPreset||'Flat')+' EQ'+(st.sleepCount?' · '+plural(st.sleepCount,'sleep night'):'')+'</p></div><div class="spRingWrap" aria-label="Daily goal '+goalPct+' percent"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--surface-ring)" stroke-width="7"/><circle cx="42" cy="42" r="34" fill="none" stroke="url(#spRingGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+dashOffset+'"/><defs><linearGradient id="spRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--sp-bar1)"/><stop offset="100%" stop-color="var(--sp-bar2)"/></linearGradient></defs></svg><div class="spRingLabel"><strong>'+goalPct+'%</strong><span>'+prof.goalMin+'m goal</span></div></div></section>';
-
-  const kpiHtml='<section class="spKpis"><div class="spKpi"><span>Total Plays</span><strong>'+totalPlays+'</strong><small>'+plural(songs.length,'track')+' in library</small></div><div class="spKpi"><span>Listening Streak</span><strong>'+plural(streak,'day')+'</strong><small>'+plural(favCount,'favorite')+' saved</small></div></section>';
+  const heroHtml='<section class="spHero"><div class="spHeroTop"><div class="spHeroText"><span class="spHeroEyebrow">'+rangeLabel+'</span><div class="spBigTime">'+fmtListen(rangeSec)+'</div><p class="spHeroSub">'+vibe+(st.sleepCount?' · '+plural(st.sleepCount,'sleep night'):'')+'</p></div><div class="spRingWrap" aria-label="Daily goal '+goalPct+' percent"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--surface-ring)" stroke-width="7"/><circle cx="42" cy="42" r="34" fill="none" stroke="url(#spRingGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+dashOffset+'"/><defs><linearGradient id="spRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--sp-bar1)"/><stop offset="100%" stop-color="var(--sp-bar2)"/></linearGradient></defs></svg><div class="spRingLabel"><strong>'+goalPct+'%</strong><span>'+prof.goalMin+'m goal</span></div></div></div><div class="spHeroStrip"><div class="spHeroStat"><strong>'+totalPlays+'</strong><span>Plays</span></div><div class="spHeroStat"><strong>'+plural(streak,'day')+'</strong><span>Streak</span></div><div class="spHeroStat"><strong>'+favCount+'</strong><span>Favorites</span></div></div></section>';
 
   const maxDay=Math.max(60,...last7.map(x=>x.sec));
   const peakDaySec=Math.max(...last7.map(x=>x.sec));
-  const rhythmHtml=w.rhythm?'<section class="spCard"><div class="spCardHead"><h3>7-Day Rhythm</h3><span>'+fmtListen(weekSec)+' this week</span></div><div class="spWeekChart">'+last7.map(d=>{const pct=d.sec?Math.max(10,Math.round(d.sec/maxDay*100)):6;const isPeak=peakDaySec>0&&d.sec===peakDaySec;return'<div class="spDayCol'+(d.isToday?' today':'')+(isPeak?' peak':'')+'"><div class="spDayTrack"><div class="spDayFill" style="height:'+pct+'%"></div></div><span class="spDayLbl">'+d.lbl+'</span></div>'}).join('')+'</div></section>':'';
+  const rhythmHtml=w.rhythm?'<section class="spCard"><div class="spCardHead"><h3>7-Day Rhythm</h3><span>'+fmtListen(weekSec)+'</span></div><div class="spWeekChart">'+last7.map(d=>{const pct=d.sec?Math.max(10,Math.round(d.sec/maxDay*100)):6;const isPeak=peakDaySec>0&&d.sec===peakDaySec;return'<div class="spDayCol'+(d.isToday?' today':'')+(isPeak?' peak':'')+'"><div class="spDayTrack"><div class="spDayFill" style="height:'+pct+'%"></div></div><span class="spDayLbl">'+d.lbl+'</span></div>'}).join('')+'</div></section>':'';
 
-  const anthemHtml=top?'<button class="spAnthem" id="spPlayAnthem" type="button"><span class="spAnthemNum">#1</span>'+art(top,'')+'<div class="spAnthemInfo"><em>Your #1 Anthem</em><strong>'+esc(top.title)+'</strong><span>'+plural(topEntry.plays||1,'play')+(statsRange==='all'&&top.listenSeconds?' · '+fmtListen(top.listenSeconds):'')+'</span></div><span class="spPlayPill">Play</span></button>':'';
-
-  const maxSc=topEntry?Math.max(1,topEntry.plays*10+(statsRange==='all'?(top.listenSeconds||0):0)):1;
-  const topHtml=w.top?'<section class="spCard"><div class="spCardHead"><h3>Top Tracks</h3><span>'+(top10.length?top10.length+' ranked':'No plays yet')+'</span></div>'+(top10.length?'<div class="spRankList">'+top10.map((entry,i)=>{const x=entry.song,sc=entry.plays*10+(statsRange==='all'?(x.listenSeconds||0):0),pct=Math.max(14,Math.round(sc/maxSc*100));return'<button class="spRankRow" type="button" data-sp-play="'+x.id+'"><span class="spRankIdx">'+(i+1)+'</span>'+art(x,'')+'<div class="spRankBody"><div class="spRankTop"><strong>'+esc(x.title)+'</strong><span>'+plural(entry.plays||1,'play')+'</span></div><div class="spRankBar"><i style="width:'+pct+'%"></i></div></div></button>'}).join('')+'</div><button class="primary wide" id="spTopMixBtn" type="button">Play Top '+Math.min(5,top10.length)+' Mix</button>':'<p class="hint">Play a few songs and your top tracks will build automatically.</p>')+'</section>':'';
-
-  const pM=Math.round((b.morning||0)/bTotal*100),pA=Math.round((b.afternoon||0)/bTotal*100),pE=Math.round((b.evening||0)/bTotal*100),pN=Math.max(0,100-pM-pA-pE);
-  const dnaHtml=w.dna?'<section class="spCard"><div class="spCardHead"><h3>Listening DNA</h3><span>Peak: '+vibe+'</span></div><div class="spDnaBar"><i style="width:'+Math.max(4,pM)+'%;background:#ffd17a"></i><i style="width:'+Math.max(4,pA)+'%;background:#f69d62"></i><i style="width:'+Math.max(4,pE)+'%;background:#ff6e9c"></i><i style="width:'+Math.max(4,pN)+'%;background:#9e6bff"></i></div><div class="spDnaLegend"><div class="spDnaItem"><span><i class="spDot" style="background:#ffd17a"></i>Morning</span><strong>'+pM+'%</strong></div><div class="spDnaItem"><span><i class="spDot" style="background:#f69d62"></i>Afternoon</span><strong>'+pA+'%</strong></div><div class="spDnaItem"><span><i class="spDot" style="background:#ff6e9c"></i>Evening</span><strong>'+pE+'%</strong></div><div class="spDnaItem"><span><i class="spDot" style="background:#9e6bff"></i>Late Night</span><strong>'+pN+'%</strong></div></div></section>':'';
-
-  const bands=prefs.eqBands||[0,0,0,0,0];
-  const totalSize=songs.reduce((a,x)=>a+(x.size||0),0);
   const artistMap=new Map();
   songs.forEach(x=>{const a=displayArtist(x.artist);if(!a)return;const sc=(x.playCount||0);if(sc>0)artistMap.set(a,(artistMap.get(a)||0)+sc)});
   const topArtists=Array.from(artistMap.entries()).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const artistsHtml=topArtists.length?'<section class="spCard"><div class="spCardHead"><h3>Top Artists</h3><span>Tap to play</span></div><div class="spArtistChips">'+topArtists.map(x=>'<button class="spArtistChip" type="button" data-sp-artist="'+esc(x[0])+'">'+esc(x[0])+' <small>'+x[1]+'</small></button>').join('')+'</div></section>':'';
+  const inlineArtists=topArtists.length?'<div class="spArtistsInline"><span class="spArtistsLabel">Top Artists</span><div class="spArtistChips">'+topArtists.map(x=>'<button class="spArtistChip" type="button" data-sp-artist="'+esc(x[0])+'">'+esc(x[0])+' <small>'+x[1]+'</small></button>').join('')+'</div></div>':'';
 
-  const soundHtml=w.sound!==false?'<section class="spCard"><div class="spCardHead"><h3>Sound Signature</h3><span>Tap curve to tune EQ</span></div><div class="spSoundGrid"><div class="spSoundPill"><span>EQ Preset</span><strong>'+esc(prefs.eqPreset||'Flat')+'</strong></div><div class="spSoundPill"><span>Speed</span><strong>'+(Number.isInteger(Number(prefs.speed||1))?Number(prefs.speed||1).toFixed(1):String(prefs.speed||1))+'×</strong></div><div class="spSoundPill"><span>'+(storagePersisted?'Protected':'Library')+'</span><strong>'+bytes(totalSize)+'</strong></div></div><button class="spEqMini" id="spOpenEqBtn" type="button" aria-label="Open equalizer">'+EQ_LABELS.map((lbl,i)=>{const v=Number(bands[i])||0,pct=Math.max(14,Math.min(100,Math.round((v+12)/24*100)));return'<span class="spEqCol"><i style="height:'+pct+'%"></i><b>'+lbl+'</b></span>'}).join('')+'</button></section>':'';
+  const visibleTop=statsShowAll?top10:top10.slice(0,5);
+  const maxSc=topEntry?Math.max(1,topEntry.plays*10+(statsRange==='all'?(top.listenSeconds||0):0)):1;
+  const topHeadRight=top10.length>5?'<button class="spShowAllBtn" id="spToggleTopBtn" type="button">'+(statsShowAll?'Show top 5':'Show all '+top10.length)+'</button>':'<span>'+(top10.length?plural(top10.length,'track'):'No plays yet')+'</span>';
+  const topHtml=w.top?'<section class="spCard"><div class="spCardHead"><h3>Top Tracks</h3>'+topHeadRight+'</div>'+(visibleTop.length?'<div class="spRankList">'+visibleTop.map((entry,i)=>{const x=entry.song,sc=entry.plays*10+(statsRange==='all'?(x.listenSeconds||0):0),pct=Math.max(14,Math.round(sc/maxSc*100));return'<button class="spRankRow'+(i===0?' isTop':'')+'" type="button" data-sp-play="'+x.id+'"><span class="spRankIdx">'+(i===0?'#1':i+1)+'</span>'+art(x,'')+'<div class="spRankBody"><div class="spRankTop"><strong>'+esc(x.title)+'</strong><span>'+plural(entry.plays||1,'play')+'</span></div><div class="spRankBar"><i style="width:'+pct+'%"></i></div></div></button>'}).join('')+'</div>'+(top10.length>1?'<button class="primary wide" id="spTopMixBtn" type="button">Play Top '+Math.min(5,top10.length)+' Mix</button>':'')+inlineArtists:'<p class="hint">Play a few songs and your top tracks will appear here.</p>')+'</section>':'';
 
-  const gemsHtml=(w.gems&&unplayedCount&&songs.length>1)?'<div class="spGem"><span>'+plural(unplayedCount,'unplayed track')+' waiting in your library</span><button class="textBtn" id="spGemBtn" type="button">Rediscover</button></div>':'';
+  const pM=Math.round((b.morning||0)/bTotal*100),pA=Math.round((b.afternoon||0)/bTotal*100),pE=Math.round((b.evening||0)/bTotal*100),pN=Math.max(0,100-pM-pA-pE);
+  const hasDna=(b.morning||0)+(b.afternoon||0)+(b.evening||0)+(b.night||0)>0;
+  const todSlots=[['morning','Morning',pM],['afternoon','Afternoon',pA],['evening','Evening',pE],['night','Late Night',pN]];
+  const dnaHtml=w.dna?'<section class="spCard"><div class="spCardHead"><h3>Time of Day</h3><span>'+(hasDna?vibe:'No data yet')+'</span></div><div class="spTodGrid">'+todSlots.map(([k,lbl,pct])=>'<div class="spTodTile'+(hasDna&&peakKey===k?' peak':'')+'"><div class="spTodHead"><span>'+lbl+'</span><strong>'+pct+'%</strong></div><div class="spTodBar"><i style="width:'+Math.max(pct,pct>0?8:0)+'%"></i></div></div>').join('')+'</div></section>':'';
+
+  const gemsHtml=(w.gems&&unplayedCount&&songs.length>1)?'<div class="spGem"><span>'+plural(unplayedCount,'unplayed track')+' in your library</span><button class="textBtn" id="spGemBtn" type="button">Rediscover</button></div>':'';
 
   const out=$('statsScroll');
-  out.innerHTML=rangesHtml+heroHtml+kpiHtml+anthemHtml+rhythmHtml+topHtml+artistsHtml+dnaHtml+soundHtml+gemsHtml;
+  out.innerHTML=rangesHtml+heroHtml+rhythmHtml+topHtml+dnaHtml+gemsHtml;
 
-  out.querySelectorAll('[data-sp-range]').forEach(btn=>btn.addEventListener('click',()=>{haptic(8);statsRange=btn.dataset.spRange;renderStatsPage()}));
-  if($('spPlayAnthem'))$('spPlayAnthem').addEventListener('click',()=>{haptic(10);playSong(top.id)});
+  out.querySelectorAll('[data-sp-range]').forEach(btn=>btn.addEventListener('click',()=>{haptic(8);statsRange=btn.dataset.spRange;statsShowAll=false;renderStatsPage()}));
+  if($('spToggleTopBtn'))$('spToggleTopBtn').addEventListener('click',()=>{haptic(8);statsShowAll=!statsShowAll;renderStatsPage()});
   out.querySelectorAll('[data-sp-play]').forEach(btn=>btn.addEventListener('click',()=>{haptic(8);playSong(Number(btn.dataset.spPlay))}));
   if($('spTopMixBtn'))$('spTopMixBtn').addEventListener('click',playTopMix);
   if($('spGemBtn'))$('spGemBtn').addEventListener('click',playForgottenGem);
-  if($('spOpenEqBtn'))$('spOpenEqBtn').addEventListener('click',()=>{haptic(8);openSheet('eq',{},$('spOpenEqBtn'))});
   out.querySelectorAll('[data-sp-artist]').forEach(btn=>btn.addEventListener('click',()=>{
     const aName=btn.dataset.spArtist;
     const list=songs.filter(x=>displayArtist(x.artist)===aName);
@@ -4004,11 +4130,10 @@ function renderSheet(){
     ];
     const goals=[15,30,45,60,90];
     const toggles=[
-      ['rhythm','7-Day Listening Rhythm'],
-      ['top','Top Tracks Leaderboard'],
-      ['dna','Listening DNA Breakdown'],
-      ['sound','Sound Signature & EQ Curve'],
-      ['gems','Forgotten Gems Rediscovery']
+      ['rhythm','7-Day Rhythm'],
+      ['top','Top Tracks'],
+      ['dna','Time of Day'],
+      ['gems','Forgotten Gems']
     ];
     out.innerHTML=sheetHead('Personalize Statistics','Tailor your listening statistics page.')+
       '<label class="drawCaption" for="spNameInput">Your Display Name</label>'+
