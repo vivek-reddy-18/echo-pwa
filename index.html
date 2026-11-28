@@ -1893,6 +1893,12 @@ button:focus-visible, input:focus-visible {
   transition: transform 0.38s var(--ease-ios), visibility 0s linear 0s;
 }
 
+.now.peeking {
+  visibility: visible;
+  pointer-events: none;
+  transition: transform 0.38s var(--ease-ios);
+}
+
 .nowGrip {
   width: 42px;
   height: 4px;
@@ -4236,6 +4242,72 @@ bindSwipeDismiss($('drawer'),$('drawerBackdrop'),'x',85,closeDrawer);
 bindSwipeDismiss($('statsPage'),null,'x-right',85,closeStatsPage);
 bindSwipeSkip($('miniOpenBtn'),true);
 bindSwipeSkip($('nowArt'),false);
+
+/* Live 120Hz Drag-Up-to-Open Gesture on Floating Mini Player */
+(function bindMiniDragOpen(){
+  const miniEl=$('mini'),nowEl=$('now');
+  let x0=0,y0=0,dy=0,active=false,locked=false,t0=0,raf=0,vh=800,peekTimer=null;
+  miniEl.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||!curSong||nowEl.classList.contains('open'))return;
+    if(e.target&&e.target.closest('#miniPlayBtn,#miniNextBtn'))return;
+    clearTimeout(peekTimer);
+    x0=e.touches[0].clientX;y0=e.touches[0].clientY;
+    dy=0;active=true;locked=false;t0=Date.now();vh=window.innerHeight||800;
+  },{passive:true});
+  miniEl.addEventListener('touchmove',e=>{
+    if(!active||e.touches.length!==1)return;
+    const cx=e.touches[0].clientX-x0,cy=e.touches[0].clientY-y0;
+    if(!locked){
+      if(Math.abs(cx)>Math.abs(cy)&&Math.abs(cx)>10){active=false;return}
+      if(cy>10){active=false;return}
+      if(cy<-8&&Math.abs(cy)>Math.abs(cx)*1.2){
+        locked=true;
+        stopViz();
+        nowEl.classList.add('peeking','dragging');
+      }else{return}
+    }
+    e.preventDefault();
+    dy=Math.min(0,cy);
+    if(!raf){
+      raf=requestAnimationFrame(()=>{
+        raf=0;if(!active)return;
+        const yPos=Math.max(0,vh+dy);
+        nowEl.style.transform='translate3d(0,'+yPos+'px,0)';
+        const prog=Math.min(1,Math.abs(dy)/Math.max(240,vh*0.45));
+        miniEl.style.opacity=String(Math.max(0.35,1-prog*0.65));
+      });
+    }
+  },{passive:false});
+  const finish=()=>{
+    if(!active)return;
+    active=false;
+    if(raf){cancelAnimationFrame(raf);raf=0}
+    if(!locked)return;
+    suppressMiniClick=true;
+    setTimeout(()=>suppressMiniClick=false,260);
+    miniEl.style.opacity='';
+    const dt=Math.max(1,Date.now()-t0),vel=Math.abs(dy)/dt;
+    const shouldOpen=Math.abs(dy)>85||(Math.abs(dy)>28&&vel>0.45);
+    nowEl.classList.remove('dragging');
+    if(shouldOpen){
+      haptic(10);
+      playerFocus=$('miniOpenBtn');
+      document.querySelector('meta[name="theme-color"]').content='#210c15';
+      requestAnimationFrame(()=>{
+        nowEl.classList.remove('peeking');
+        overlay(nowEl,null,true);
+        vizTimer=setTimeout(()=>drawViz(audio.paused),380);
+      });
+    }else{
+      requestAnimationFrame(()=>{
+        nowEl.style.transform='';
+        peekTimer=setTimeout(()=>nowEl.classList.remove('peeking'),390);
+      });
+    }
+  };
+  miniEl.addEventListener('touchend',finish,{passive:true});
+  miniEl.addEventListener('touchcancel',finish,{passive:true});
+})();
 
 /* Rich Multi-Layer Ambient Synth Demo Track Generator */
 function synthWavBlob(chords,durSec,bpm){
