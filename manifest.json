@@ -9,6 +9,38 @@
   "orientation": "portrait-primary",
   "background_color": "#1e0b13",
   "theme_color": "#1e0b13",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "Shuffle library",
+      "short_name": "Shuffle",
+      "description": "Start playing your library on shuffle",
+      "url": "./index.html?action=shuffle",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Listening Statistics",
+      "short_name": "Statistics",
+      "description": "Open your listening statistics and sound signature",
+      "url": "./index.html?action=stats",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "./icon-192.png",

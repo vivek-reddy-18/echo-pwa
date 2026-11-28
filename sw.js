@@ -1,4 +1,4 @@
-const CACHE = 'lyra-shell-v10';
+const CACHE = 'lyra-shell-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 function isStaticShellAsset(url) {
@@ -12,6 +12,12 @@ async function safeCachePut(request, response) {
     const cache = await caches.open(CACHE);
     await cache.put(request, response);
   } catch (e) {}
+}
+
+function fetchWithTimeout(request, ms) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), ms);
+  return fetch(request, { signal: ctrl.signal }).finally(() => clearTimeout(id));
 }
 
 self.addEventListener('install', event => {
@@ -34,14 +40,15 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    const shellUrl = new URL('./index.html', self.registration.scope).href;
     event.respondWith(
-      fetch(request)
+      fetchWithTimeout(request, 4000)
         .then(response => {
-          if (response.ok) event.waitUntil(safeCachePut(request, response.clone()));
+          if (response.ok) event.waitUntil(safeCachePut(shellUrl, response.clone()));
           return response;
         })
         .catch(async () => {
-          const cachedPage = (await caches.match(request)) || (await caches.match(new URL('./index.html', self.registration.scope).href));
+          const cachedPage = (await caches.match(request, { ignoreSearch: true })) || (await caches.match(shellUrl));
           return cachedPage || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
         })
     );
