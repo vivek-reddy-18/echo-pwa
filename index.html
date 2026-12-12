@@ -46,7 +46,7 @@
   --ambient-1: hsl(338 72% 38%);
   --ambient-2: hsl(26 84% 50%);
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
   --left: max(16px, env(safe-area-inset-left));
   --right: max(16px, env(safe-area-inset-right));
   color-scheme: dark;
@@ -245,10 +245,9 @@ button:focus-visible, input:focus-visible {
   margin: 0;
   color: var(--quiet);
   font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 1.35px;
-  text-transform: uppercase;
-}
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  }
 
 /* Tactile iOS Glass Icon Buttons */
 .iconBtn {
@@ -327,7 +326,7 @@ button:focus-visible, input:focus-visible {
 .brandCopy h1 {
   margin: 1px 0 0;
   font-size: 20px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.035em;
   line-height: 1.05;
   background: linear-gradient(125deg, var(--text) 35%, var(--accent));
@@ -363,7 +362,7 @@ button:focus-visible, input:focus-visible {
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   padding: 0 7px 0 16px;
   background: var(--glass-bg-elevated);
   border: 1px solid var(--glass-border);
@@ -460,7 +459,7 @@ button:focus-visible, input:focus-visible {
 .hero h2 {
   margin: 4px 0 0;
   font-size: 26px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.035em;
   line-height: 1.08;
   overflow: hidden;
@@ -469,7 +468,7 @@ button:focus-visible, input:focus-visible {
 }
 
 .subline {
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: 12.5px;
   line-height: 1.4;
@@ -478,7 +477,7 @@ button:focus-visible, input:focus-visible {
 .heroActions {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
 }
 
 .shufflePill {
@@ -486,14 +485,14 @@ button:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: 7px;
+  gap: 8px;
   height: 40px;
   padding: 0 16px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.94);
   color: #241218;
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 620;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 #fff;
   transition: transform 0.18s var(--ease-spring), opacity 0.18s ease;
 }
@@ -511,7 +510,7 @@ button:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: center;
   flex: none;
-  gap: 7px;
+  gap: 8px;
   min-width: 96px;
   height: 40px;
   padding: 0 15px;
@@ -557,7 +556,7 @@ button:focus-visible, input:focus-visible {
 .tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-height: 38px;
   padding: 0 16px;
   border: 1px solid var(--glass-border);
@@ -644,7 +643,7 @@ button:focus-visible, input:focus-visible {
   color: rgba(255, 255, 255, 0.96);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 680;
   letter-spacing: -0.03em;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
 }
@@ -661,12 +660,11 @@ button:focus-visible, input:focus-visible {
   color: var(--quiet);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
+  letter-spacing: 0.01em;
+  }
 
 .listHeader button {
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: var(--glass-pill);
   border: 1px solid var(--glass-border-soft);
@@ -741,7 +739,7 @@ button:focus-visible, input:focus-visible {
   margin: 0 0 8px;
   color: var(--text);
   font-size: 20px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.025em;
 }
 
@@ -771,7 +769,7 @@ button:focus-visible, input:focus-visible {
   background: linear-gradient(135deg, #f8be74, #e97592);
   color: #240c14;
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 620;
   box-shadow: 0 10px 24px rgba(233, 117, 146, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   transition: transform 0.18s var(--ease-spring), opacity 0.18s ease;
 }
@@ -795,7 +793,7 @@ button:focus-visible, input:focus-visible {
 .songList {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .song {
@@ -879,7 +877,7 @@ button:focus-visible, input:focus-visible {
 .songEnd {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   flex: none;
 }
 
@@ -1243,7 +1241,7 @@ button:focus-visible, input:focus-visible {
 .drawerHead h2 {
   margin: 0;
   font-size: 20px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.025em;
 }
 
@@ -1267,9 +1265,8 @@ button:focus-visible, input:focus-visible {
   color: rgba(255, 225, 235, 0.5);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.35px;
-  text-transform: uppercase;
-}
+  letter-spacing: 0.01em;
+  }
 
 .drawItem {
   display: flex;
@@ -1357,7 +1354,7 @@ button:focus-visible, input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
   width: 100%;
   min-height: 44px;
   margin-top: 6px;
@@ -1464,7 +1461,7 @@ button:focus-visible, input:focus-visible {
 .sheetHead h2 {
   margin: 0;
   font-size: 19px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.025em;
 }
 
@@ -1628,7 +1625,7 @@ button:focus-visible, input:focus-visible {
 .eqDirectCopy strong {
   display: block;
   font-size: 13.5px;
-  font-weight: 750;
+  font-weight: 620;
   color: var(--text);
 }
 
@@ -1707,7 +1704,7 @@ button:focus-visible, input:focus-visible {
 .eqPresets {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
   margin: 4px 0 16px;
 }
 
@@ -2063,10 +2060,9 @@ button:focus-visible, input:focus-visible {
 .nowContext span {
   color: rgba(255, 255, 255, 0.62);
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
+  font-weight: 680;
+  letter-spacing: 0.01em;
+  }
 
 .nowContext strong {
   margin-top: 2px;
@@ -2145,7 +2141,7 @@ button:focus-visible, input:focus-visible {
   color: #fff;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
   font-size: clamp(20px, 5.5vw, 28px);
-  font-weight: 800;
+  font-weight: 680;
   text-shadow: 0 2px 9px rgba(0, 0, 0, 0.32);
 }
 
@@ -2199,7 +2195,7 @@ button:focus-visible, input:focus-visible {
   margin: 0;
   color: #fff;
   font-size: clamp(21px, 5.2vw, 26px);
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.03em;
   line-height: 1.18;
   white-space: nowrap;
@@ -2517,16 +2513,15 @@ button:focus-visible, input:focus-visible {
   display: block;
   color: var(--quiet);
   font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 1.35px;
-  text-transform: uppercase;
-}
+  font-weight: 680;
+  letter-spacing: 0.01em;
+  }
 
 .statsTopTitle strong {
   display: block;
   overflow: hidden;
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.02em;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2597,10 +2592,9 @@ button:focus-visible, input:focus-visible {
   display: block;
   color: var(--quiet);
   font-size: 10.5px;
-  font-weight: 750;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  }
 
 .spHeroStrip {
   display: grid;
@@ -2614,7 +2608,7 @@ button:focus-visible, input:focus-visible {
 .spHeroStat strong {
   display: block;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 680;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -2628,8 +2622,8 @@ button:focus-visible, input:focus-visible {
 }
 
 .spRankRow.isTop {
-  padding: 10px 10px;
-  margin: 0 -6px 4px;
+  padding: 10px 12px;
+  margin: 0 0 6px;
   border-radius: 20px;
   background: linear-gradient(95deg, var(--sp-a1), var(--sp-a2) 72%, transparent);
   border: 1px solid var(--glass-border-soft);
@@ -2637,7 +2631,7 @@ button:focus-visible, input:focus-visible {
 
 .spRankRow.isTop .spRankIdx {
   color: var(--sp-bar1);
-  font-weight: 850;
+  font-weight: 700;
 }
 
 .spShowAllBtn {
@@ -2660,10 +2654,9 @@ button:focus-visible, input:focus-visible {
   margin-bottom: 8px;
   color: var(--quiet);
   font-size: 10.5px;
-  font-weight: 750;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  }
 
 .spTodGrid {
   display: grid;
@@ -2702,7 +2695,7 @@ button:focus-visible, input:focus-visible {
 
 .spTodHead strong {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 680;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2736,14 +2729,14 @@ button:focus-visible, input:focus-visible {
   border: 1px solid var(--glass-border);
   color: var(--text);
   font-size: 10.5px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: 0.4px;
 }
 
 .spBigTime {
   margin: 10px 0 2px;
   font-size: clamp(32px, 9vw, 42px);
-  font-weight: 800;
+  font-weight: 680;
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -2780,7 +2773,7 @@ button:focus-visible, input:focus-visible {
 .spRingLabel strong {
   display: block;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 680;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2790,14 +2783,13 @@ button:focus-visible, input:focus-visible {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.6px;
-  text-transform: uppercase;
-}
+  }
 
 /* 2x2 KPI Strip */
 .spKpis {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
@@ -2813,16 +2805,15 @@ button:focus-visible, input:focus-visible {
   display: block;
   color: var(--quiet);
   font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-}
+  font-weight: 620;
+  letter-spacing: 0.01em;
+  }
 
 .spKpi strong {
   display: block;
   margin-top: 6px;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 680;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
@@ -2857,7 +2848,7 @@ button:focus-visible, input:focus-visible {
 .spCardHead h3 {
   margin: 0;
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: -0.02em;
 }
 
@@ -2900,12 +2891,16 @@ button:focus-visible, input:focus-visible {
   width: 100%;
   min-height: 6px;
   border-radius: 99px;
-  background: linear-gradient(to top, var(--sp-bar2), var(--sp-bar1));
-  transition: height 0.4s var(--ease-ios);
+  background: var(--glass-pill-hover);
+  transition: height 0.36s var(--ease-ios);
+}
+
+.spDayCol.today .spDayFill {
+  background: linear-gradient(to top, rgba(255, 110, 156, 0.45), rgba(248, 190, 116, 0.55));
 }
 
 .spDayCol.peak .spDayFill {
-  box-shadow: 0 0 12px var(--sp-a1);
+  background: linear-gradient(to top, var(--sp-bar2), var(--sp-bar1));
 }
 
 .spDayLbl {
@@ -2973,17 +2968,16 @@ button:focus-visible, input:focus-visible {
   font-style: normal;
   color: var(--sp-bar1);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
+  font-weight: 680;
+  letter-spacing: 0.01em;
+  }
 
 .spAnthemInfo strong {
   display: block;
   margin-top: 3px;
   overflow: hidden;
   font-size: 17px;
-  font-weight: 750;
+  font-weight: 620;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -3004,7 +2998,7 @@ button:focus-visible, input:focus-visible {
   background: rgba(255, 255, 255, 0.94);
   color: #241218;
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 620;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26);
 }
 
@@ -3038,7 +3032,7 @@ button:focus-visible, input:focus-visible {
   text-align: center;
   color: var(--sp-bar1);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 680;
   font-variant-numeric: tabular-nums;
 }
 
@@ -3158,16 +3152,15 @@ button:focus-visible, input:focus-visible {
   display: block;
   color: var(--quiet);
   font-size: 9.5px;
-  font-weight: 750;
+  font-weight: 620;
   letter-spacing: 0.9px;
-  text-transform: uppercase;
-}
+  }
 
 .spSoundPill strong {
   display: block;
   margin-top: 4px;
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 620;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3219,13 +3212,13 @@ button:focus-visible, input:focus-visible {
 .spArtistChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .spArtistChip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   padding: 8px 13px;
   border-radius: var(--radius-pill);
   background: var(--surface-soft);
@@ -3243,7 +3236,7 @@ button:focus-visible, input:focus-visible {
 .spArtistChip small {
   color: var(--sp-bar1);
   font-size: 11px;
-  font-weight: 750;
+  font-weight: 620;
 }
 
 /* Aura Swatches in Customize Sheet */
@@ -3335,7 +3328,7 @@ button:focus-visible, input:focus-visible {
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 9px;
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -3412,7 +3405,7 @@ button:focus-visible, input:focus-visible {
       <div class="brand">
         <button class="iconBtn" id="menuBtn" type="button" aria-label="Open library menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <img class="brandMark" src="./icon-192.png" alt="Lyra icon">
-        <div class="brandCopy"><p class="eyebrow">Spatial Audio</p><h1 class="display">Lyra</h1></div>
+        <div class="brandCopy"><p class="eyebrow">Offline audio</p><h1 class="display">Lyra</h1></div>
       </div>
       <div class="topActions">
         <button class="iconBtn" id="eqTopBtn" type="button" aria-label="Equalizer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 5v14M12 5v14M18 5v14"/><circle cx="6" cy="14" r="2.2" fill="currentColor"/><circle cx="12" cy="9" r="2.2" fill="currentColor"/><circle cx="18" cy="13" r="2.2" fill="currentColor"/></svg></button>
@@ -3429,7 +3422,7 @@ button:focus-visible, input:focus-visible {
     <main class="library">
       <section class="hero">
         <div class="heroTop">
-          <div class="heroCopy"><p class="eyebrow" id="libraryKicker">Offline music</p><h2 id="libraryHeading">Your library</h2><p class="subline" id="librarySubline">Ready for your offline soundtrack.</p></div>
+          <div class="heroCopy"><p class="eyebrow" id="libraryKicker">Offline music</p><h2 id="libraryHeading">Your library</h2><p class="subline" id="librarySubline">Ready for your offline soundtrack</p></div>
         </div>
         <div class="heroActions">
           <button class="shufflePill" id="shuffleCollectionBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2c1.6 0 2.7.4 3.7 1.5l1.3 1.4-1.4 1.4-1.3-1.4c-.6-.6-1.1-.9-2.3-.9H7V5zm9.6 1.1L19.5 9v-7h-7l2.8 2.8-1.4 1.4 2.7 2.7zM7 17h2.2c1.2 0 1.7-.3 2.3-.9l1.3-1.4 1.4 1.4-1.3 1.4c-1 1.1-2.1 1.5-3.7 1.5H7v-2zm9.6-1.1L19.5 13v7h-7l2.8-2.8-2.7-2.7 1.4-1.4 2.7 2.7z"/></svg><span id="shuffleLabel">Shuffle</span></button>
@@ -4010,7 +4003,7 @@ function renderHead(){
   const h=headline(),list=source(),size=list.reduce((a,x)=>a+(x.size||0),0);
   $('libraryKicker').textContent=h[0];
   $('libraryHeading').textContent=h[1];
-  $('librarySubline').textContent=list.length?plural(list.length,'track')+' · '+bytes(size):'Ready for your offline soundtrack.';
+  $('librarySubline').textContent=list.length?plural(list.length,'track')+' · '+bytes(size):'Ready for your offline soundtrack';
   $('sortLabel').textContent=sortName();
   $('tabs').hidden=currentPlaylistId!==null;
   $('allCount').textContent=songs.length;
@@ -4263,7 +4256,7 @@ function renderSheet(){
     const sliders=EQ_LABELS.map((lbl,i)=>{const v=Number(bands[i])||0;return'<div class="eqBand"><span class="eqDb" id="eqDb'+i+'">'+(v>0?'+':'')+v+'</span><div class="eqSliderWrap"><input type="range" min="-12" max="12" step="1" value="'+v+'" data-eq-band="'+i+'" aria-label="'+lbl+' gain"></div><span class="eqFreq">'+lbl+'</span></div>'}).join('');
     const maxBoost=Math.max(0,...bands.map(v=>Number(v)||0));
     const engInfo=direct?'Native Direct · Untouched FLAC/WAV':(actx?'Web Audio · '+(actx.sampleRate/1000).toFixed(1).replace(/\.0$/,'')+' kHz'+(maxBoost?' · -'+maxBoost+' dB headroom':''):'Web Audio · Playback buffer');
-    out.innerHTML=sheetHead('Audio & Equalizer','Sculpt your sound or switch to pure native playback.')+
+    out.innerHTML=sheetHead('Audio & Equalizer','Sculpt your sound or switch to pure native playback')+
       '<button class="eqDirectRow '+(direct?'active':'')+'" id="eqDirectToggle" type="button" role="switch" aria-checked="'+direct+'"><div class="eqDirectCopy"><strong>Direct Hi-Fi (Bypass EQ)</strong><span>Uses Android’s native decoder for lossless clarity</span></div><span class="eqSwitch" aria-hidden="true"></span></button>'+
       '<div class="eqControlsWrap '+(direct?'bypassed':'')+'"><div class="eqPresets">'+chips+'</div><div class="eqGrid">'+sliders+'</div></div>'+
       '<div class="eqEngineBar"><span id="eqEngineStatus">'+esc(engInfo)+'</span><button class="eqResetBtn" id="eqResetAudio" type="button">Reset audio</button></div>'+
@@ -4299,7 +4292,7 @@ function renderSheet(){
       ['45','45 minutes','Deep sleep fade-out'],
       ['60','60 minutes','Full midnight session']
     ];
-    out.innerHTML=sheetHead('Sleep Timer','Pick your wind-down rhythm.')+opts.map(x=>'<button class="action" type="button" data-sleep="'+x[0]+'"><span class="aicon">'+ICON.moon+'</span><span>'+x[1]+'</span><span class="meta">'+(sleepMode===x[0]?ICON.check:x[2])+'</span></button>').join('');
+    out.innerHTML=sheetHead('Sleep Timer','Pick your wind-down rhythm')+opts.map(x=>'<button class="action" type="button" data-sleep="'+x[0]+'"><span class="aicon">'+ICON.moon+'</span><span>'+x[1]+'</span><span class="meta">'+(sleepMode===x[0]?ICON.check:x[2])+'</span></button>').join('');
     out.querySelectorAll('[data-sleep]').forEach(b=>b.addEventListener('click',()=>{haptic(8);setSleepTimer(b.dataset.sleep);closeSheet()}));
     return;
   }
@@ -4318,7 +4311,7 @@ function renderSheet(){
       ['dna','Time of Day'],
       ['gems','Forgotten Gems']
     ];
-    out.innerHTML=sheetHead('Personalize Statistics','Tailor your listening statistics page.')+
+    out.innerHTML=sheetHead('Personalize Statistics','Tailor your listening statistics page')+
       '<label class="drawCaption" for="spNameInput">Your Display Name</label>'+
       '<input class="field" id="spNameInput" maxlength="28" autocomplete="off" placeholder="e.g. Argon" value="'+esc(prof.name||'')+'">'+
       '<span class="drawCaption">Color Aura</span>'+
@@ -4339,8 +4332,8 @@ function renderSheet(){
   if(type==='newplaylist'){const ids=d.ids||[];out.innerHTML=sheetHead('New playlist',ids.length?plural(ids.length,'track')+' will be added to it.':'Give your playlist a name.')+'<form id="newForm"><input class="field" id="playlistName" maxlength="70" autocomplete="off" placeholder="Playlist name"><button class="primary wide" type="submit">Create playlist</button></form><button class="cancel" id="cancelSheet" type="button">Cancel</button>';$('newForm').addEventListener('submit',e=>{e.preventDefault();createPlaylist(ids)});$('cancelSheet').addEventListener('click',closeSheet);return}
   if(type==='actions'){const s=songs.find(x=>x.id===d.id);if(!s){closeSheet();return}const p=playlists.find(x=>x.id===currentPlaylistId),inside=p&&(p.songIds||[]).includes(s.id);out.innerHTML=trackHead(s)+action('favorite',s.favorite?'Remove from favorites':'Add to favorites',s.favorite?ICON.heartFill:ICON.heart)+action('playlist','Add to playlist',ICON.add)+action('next','Play next',ICON.next)+action('queue','Add to queue',ICON.list)+(inside?action('remove','Remove from this playlist',ICON.remove,'',true):'')+action('delete','Remove from device',ICON.trash,'',true);out.querySelectorAll('[data-action]').forEach(x=>x.addEventListener('click',()=>songAction(x.dataset.action,s)));return}
   if(type==='queue'){const rows=queue.length?queue.map((s,i)=>{const a=displayArtist(s.artist);return'<div class="queueRow '+(i===curIdx?'current':'')+'"><button class="queuePlay" type="button" data-queue="'+i+'"><span class="qnum">'+(i===curIdx?'•':i+1)+'</span>'+art(s,'qArt')+'<span class="qinfo"><strong>'+esc(s.title)+'</strong>'+(a?'<span>'+esc(a)+'</span>':'')+'</span></button>'+(i===curIdx?'':'<button class="queueRemove" type="button" data-qremove="'+i+'" aria-label="Remove from queue">'+ICON.remove+'</button>')+'</div>'}).join(''):'<p class="hint">Choose a track and it will appear here.</p>';out.innerHTML=sheetHead('Playing next',queue.length?plural(Math.max(queue.length-curIdx-1,0),'track')+' after this one.':'Your queue is empty.')+rows+(queue.length?'<div class="queueFoot"><span>'+esc(label())+'</span><button class="textBtn danger" id="clearQueue" type="button">Clear upcoming</button></div>':'');out.querySelectorAll('[data-queue]').forEach(x=>x.addEventListener('click',()=>playQueue(Number(x.dataset.queue))));out.querySelectorAll('[data-qremove]').forEach(x=>x.addEventListener('click',()=>removeQueue(Number(x.dataset.qremove))));if($('clearQueue'))$('clearQueue').addEventListener('click',clearUpcoming);return}
-  if(type==='sort'){const a=[['added','Date added','Newest files first'],['title','Title','A to Z'],['played','Last played','Most recent first']];out.innerHTML=sheetHead('Sort your music','Choose how this collection is arranged.')+a.map(x=>'<button class="action '+(prefs.sort===x[0]?'selected':'')+'" type="button" data-sort="'+x[0]+'"><span class="aicon">'+(prefs.sort===x[0]?ICON.check:'')+'</span><span>'+x[1]+'</span><span class="meta">'+x[2]+'</span></button>').join('');out.querySelectorAll('[data-sort]').forEach(x=>x.addEventListener('click',()=>{haptic(8);prefs.sort=x.dataset.sort;savePrefs();applyFilter();closeSheet();toast('Sorted by '+sortName().toLowerCase())}));return}
-  if(type==='theme'){const a=[['dark','Dark Frost (Recommended)'],['light','Light Frost'],['system','Follow phone setting']];out.innerHTML=sheetHead('Appearance','Choose the look that feels right.')+a.map(x=>'<button class="action" type="button" data-theme="'+x[0]+'"><span class="aicon">'+ICON.theme+'</span><span>'+x[1]+'</span><span class="meta">'+(prefs.theme===x[0]?ICON.check:'')+'</span></button>').join('');out.querySelectorAll('[data-theme]').forEach(x=>x.addEventListener('click',()=>{haptic(8);setTheme(x.dataset.theme)}));return}
+  if(type==='sort'){const a=[['added','Date added','Newest files first'],['title','Title','A to Z'],['played','Last played','Most recent first']];out.innerHTML=sheetHead('Sort your music','Choose how this collection is arranged')+a.map(x=>'<button class="action '+(prefs.sort===x[0]?'selected':'')+'" type="button" data-sort="'+x[0]+'"><span class="aicon">'+(prefs.sort===x[0]?ICON.check:'')+'</span><span>'+x[1]+'</span><span class="meta">'+x[2]+'</span></button>').join('');out.querySelectorAll('[data-sort]').forEach(x=>x.addEventListener('click',()=>{haptic(8);prefs.sort=x.dataset.sort;savePrefs();applyFilter();closeSheet();toast('Sorted by '+sortName().toLowerCase())}));return}
+  if(type==='theme'){const a=[['dark','Dark Frost (Recommended)'],['light','Light Frost'],['system','Follow phone setting']];out.innerHTML=sheetHead('Appearance','Choose the look that feels right')+a.map(x=>'<button class="action" type="button" data-theme="'+x[0]+'"><span class="aicon">'+ICON.theme+'</span><span>'+x[1]+'</span><span class="meta">'+(prefs.theme===x[0]?ICON.check:'')+'</span></button>').join('');out.querySelectorAll('[data-theme]').forEach(x=>x.addEventListener('click',()=>{haptic(8);setTheme(x.dataset.theme)}));return}
   if(type==='confirm'){out.innerHTML='<div class="warning">'+ICON.alert+'</div>'+sheetHead(d.title,d.text)+'<button class="primary dangerBtn wide" id="confirm" type="button">'+esc(d.button||'Remove')+'</button><button class="cancel" id="cancelSheet" type="button">Cancel</button>';$('confirm').addEventListener('click',async()=>{const b=$('confirm');b.disabled=true;try{await d.go();closeSheet()}catch(e){b.disabled=false;toast('That could not be completed. Please try again.')}});$('cancelSheet').addEventListener('click',closeSheet)}
 }
 
